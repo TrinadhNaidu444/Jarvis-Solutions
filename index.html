@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jarvis Solutions – Modern IT, Made Simple</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #f5f7ff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0 1.5rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .logo span {
+      color: #4fd1ff;
+    }
+
+    .nav {
+      font-size: 0.95rem;
+      display: flex;
+      gap: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .nav a:hover {
+      color: #4fd1ff;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4fd1ff, #805ad5);
+      color: #0b1020;
+      box-shadow: 0 10px 25px rgba(79, 209, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(79, 209, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #e2e8ff;
+      border: 1px solid #4fd1ff55;
+    }
+
+    .btn-secondary:hover {
+      background: #111729;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2.5rem;
+      padding: 2rem 0 3rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(79, 209, 255, 0.08);
+      border: 1px solid rgba(79, 209, 255, 0.3);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.1vw + 1rem, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #4fd1ff;
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      max-width: 30rem;
+      color: #cbd5ff;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: #a0aec0;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #1f2937, #050814);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 255, 0.3);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .metric {
+      padding: 0.7rem;
+      border-radius: 0.8rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(79, 209, 255, 0.08);
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: #a0aec0;
+      margin-bottom: 0.15rem;
+    }
+
+    .metric-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 2rem 0;
+      border-top: 1px solid rgba(148, 163, 255, 0.15);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: #a0aec0;
+      margin-bottom: 1.5rem;
+      max-width: 32rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #050814;
+      border-radius: 1rem;
+      padding: 1.1rem;
+      border: 1px solid rgba(148, 163, 255, 0.25);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(79, 209, 255, 0.35);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .list {
+      font-size: 0.9rem;
+      color: #cbd5ff;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .list span {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .list span::before {
+      content: "•";
+      color: #4fd1ff;
+      margin-top: 0.1rem;
+    }
+
+    .contact-box {
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      border-radius: 1.3rem;
+      padding: 1.3rem 1.3rem 1.7rem;
+      border: 1px solid rgba(148, 163, 255, 0.35);
+      font-size: 0.9rem;
+    }
+
+    .contact-box p {
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      font-size: 0.75rem;
+      color: #6b7280;
+      padding: 1.5rem 0 0.5rem;
+      text-align: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      .nav {
+        flex-wrap: wrap;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="logo">Jarvis <span>Solutions</span></div>
+      <nav class="nav">
+        <a href="#solution">Solution</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div>
+          <div class="hero-tag">
+            <span>✅ For SMEs & Startups</span>
+            <span>Cloud • Automation • Security</span>
+          </div>
+          <h1>
+            Modern IT, <span>made simple</span> for growing businesses.
+          </h1>
+          <p>
+            Jarvis Solutions helps SMEs and startups replace outdated,
+            insecure systems with cloud-based, automated, and reliable
+            software so your operations run faster, safer, and smarter.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn-primary">Book a Free Consultation</a>
+            <a href="#features" class="btn-secondary">Explore Our Services</a>
+          </div>
+          <div class="hero-meta">
+            Custom software • Cloud migration • Workflow automation • Managed IT
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>At a glance</h2>
+          <div class="hero-card-grid">
+            <div class="metric">
+              <div class="metric-label">Built for</div>
+              <div class="metric-value">SMEs & Startups</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Focus</div>
+              <div class="metric-value">Modernization & Security</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Engagement model</div>
+              <div class="metric-value">End-to-end projects</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Location</div>
+              <div class="metric-value">India • Remote-friendly</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PROBLEM / SOLUTION -->
+      <section id="solution">
+        <h2 class="section-title">The problem we solve</h2>
+        <p class="section-sub">
+          Many growing businesses still rely on outdated software, scattered tools,
+          and manual processes. This leads to slow work, security risks, and poor
+          customer experience — directly limiting growth.
+        </p>
+        <div class="two-col">
+          <div class="card">
+            <h3>Common pain points</h3>
+            <div class="list">
+              <span>Legacy systems that are slow and hard to maintain.</span>
+              <span>Manual workflows and spreadsheets for critical processes.</span>
+              <span>Poor integration between tools, causing data silos.</span>
+              <span>Increasing cyber risks and lack of proper monitoring.</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Our answer</h3>
+            <div class="list">
+              <span>Design and build custom web & mobile apps for your workflows.</span>
+              <span>Migrate and manage your infrastructure on the cloud.</span>
+              <span>Automate routine tasks and integrate your key tools.</span>
+              <span>Implement secure, monitored, and scalable systems.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features">
+        <h2 class="section-title">What Jarvis Solutions delivers</h2>
+        <p class="section-sub">
+          A single partner to plan, build, deploy, and support your critical digital systems.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Custom Software</h3>
+            <p>
+              Tailored web and mobile applications that match how your business actually works,
+              not the other way around.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Web apps</span>
+              <span class="pill">Mobile apps</span>
+              <span class="pill">Internal tools</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Cloud & Infrastructure</h3>
+            <p>
+              Set up, migrate, and manage your systems on the cloud with performance,
+              reliability, and security in mind.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Cloud migration</span>
+              <span class="pill">DevOps</span>
+              <span class="pill">Monitoring</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Automation & Integration</h3>
+            <p>
+              Connect your tools and automate repetitive processes to save hours
+              every week and reduce human error.
+            </p>
+            <div class="pill-row">
+              <span class="pill">APIs</span>
+              <span class="pill">Workflow automation</span>
+              <span class="pill">Dashboards</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how-it-works">
+        <h2 class="section-title">How we work with you</h2>
+        <p class="section-sub">
+          A simple, collaborative process from first call to deployment.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Discover</h3>
+            <p>
+              We understand your goals, current systems, and pain points in a structured workshop
+              with your key stakeholders.
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. Design & Build</h3>
+            <p>
+              We create a solution blueprint, choose the right tech stack, and develop your
+              software in iterative sprints.
+            </p>
+          </div>
+          <div class="card">
+            <h3>3. Deploy & Support</h3>
+            <p>
+              We deploy, train your team, monitor performance, and provide ongoing support
+              as your business scales.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / CTA -->
+      <section id="contact">
+        <h2 class="section-title">Let’s modernize your IT</h2>
+        <p class="section-sub">
+          Share a bit about your current setup and we’ll get back with a no-obligation
+          modernization roadmap for your SME or startup.
+        </p>
+        <div class="contact-box">
+          <p><strong>Email</strong>: contact@jarvissolutions.in</p>
+          <p><strong>Ideal customers</strong>: SMEs and startups looking to upgrade legacy systems,
+            automate workflows, or move to the cloud.</p>
+          <p style="margin-top:0.8rem;">
+            Click the button below to book a quick discovery call (you can replace this with a real
+            calendar/Google Form link later).
+          </p>
+          <a href="#top" class="btn-primary" style="margin-top:0.9rem; display:inline-block;">
+            Book a 30-Minute Discovery Call
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © Jarvis Solutions. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
